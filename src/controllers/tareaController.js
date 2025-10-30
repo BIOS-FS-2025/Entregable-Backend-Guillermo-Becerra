@@ -1,6 +1,6 @@
 import Tarea from "../models/Tarea.js";
 
-// Crear tarea (PROTEGIDA)
+// Crear tarea
 export const crearTarea = async (req, res) => {
     try {
         const { titulo, descripcion, estado, prioridad } = req.body;
@@ -14,7 +14,7 @@ export const crearTarea = async (req, res) => {
             descripcion,
             estado,
             prioridad,
-            usuario: req.user.id, // viene del middleware JWT
+            usuario: req.user.id,
         });
 
         await nuevaTarea.save();
@@ -24,7 +24,7 @@ export const crearTarea = async (req, res) => {
     }
 };
 
-// Obtener todas las tareas del usuario (PROTEGIDA)
+// Obtener todas las tareas del usuario
 export const obtenerTareas = async (req, res) => {
     try {
         const tareas = await Tarea.find({ usuario: req.user.id }).sort({ createdAt: -1 });
@@ -34,10 +34,10 @@ export const obtenerTareas = async (req, res) => {
     }
 };
 
-// Obtener tarea por ID (PROTEGIDA)
+// Obtener tarea por ID
 export const obtenerTareaPorId = async (req, res) => {
     try {
-        const tarea = await Tarea.findOne({ _id: req.params.id, usuario: req.user.id });
+        const tarea = await Tarea.findOne({ id: req.params.id, usuario: req.user.id });
 
         if (!tarea) {
             return res.status(404).json({ error: "Tarea no encontrada" });
@@ -49,11 +49,11 @@ export const obtenerTareaPorId = async (req, res) => {
     }
 };
 
-// Actualizar tarea (PROTEGIDA)
+// Actualizar tarea
 export const actualizarTarea = async (req, res) => {
     try {
         const tarea = await Tarea.findOneAndUpdate(
-            { _id: req.params.id, usuario: req.user.id },
+            { id: req.params.id, usuario: req.user.id },
             req.body,
             { new: true }
         );
@@ -68,11 +68,11 @@ export const actualizarTarea = async (req, res) => {
     }
 };
 
-// Eliminar tarea (PROTEGIDA)
+// Eliminar tarea
 export const eliminarTarea = async (req, res) => {
     try {
         const tarea = await Tarea.findOneAndDelete({
-            _id: req.params.id,
+            id: req.params.id,
             usuario: req.user.id,
         });
 

@@ -1,7 +1,12 @@
 import mongoose from "mongoose";
+import Counter from "./Counter.js";
 
 const tareaSchema = new mongoose.Schema(
     {
+        id: {
+            type: Number,
+            unique: true
+        },
         titulo: {
             type: String,
             required: true,
@@ -29,6 +34,28 @@ const tareaSchema = new mongoose.Schema(
     },
     { timestamps: true }
 );
+
+// Contador de ID
+tareaSchema.pre("save", async function (next) {
+    if (this.isNew) {
+        const counter = await Counter.findByIdAndUpdate(
+            { _id: "tareas" },
+            { $inc: { seq: 1 } },
+            { new: true, upsert: true }
+        );
+        this.id = counter.seq;
+    }
+    next();
+});
+
+// Ocultar campos internos (_id, __v)
+tareaSchema.set("toJSON", {
+    transform: function (doc, ret) {
+        delete ret._id;
+        delete ret.__v;
+        return ret;
+    }
+});
 
 const Tarea = mongoose.model("Tarea", tareaSchema);
 

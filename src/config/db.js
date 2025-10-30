@@ -6,7 +6,7 @@ const connectDB = async () => {
         console.log("✅ Conectado a MongoDB correctamente");
     } catch (error) {
         console.error("❌ Error al conectar a MongoDB:", error.message);
-        process.exit(1); // corta la ejecución si falla
+        process.exit(1);
     }
 };
 

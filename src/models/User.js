@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
             minlength: 6,
         },
     },
-    { timestamps: true } // crea automáticamente createdAt y updatedAt
+    { timestamps: true }
 );
 
 const User = mongoose.model("User", userSchema);
